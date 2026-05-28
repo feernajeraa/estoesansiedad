@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Temporada de Entregas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECCIÓN 1A — Pantalla de bienvenida            -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="screen-welcome" class="screen section-light active">
+    <div class="bg-image" style="background-image:url('assets/escuela.png')"></div>
+    <div class="frosted-overlay"></div>
+    <div class="center-content">
+      <div class="card light-card welcome-card float-card">
+        <span class="season-badge">🎓 Temporada Final</span>
+        <h1 class="welcome-title">Ha llegado la temporada de entregas finales a La Salle</h1>
+        <p class="welcome-subtitle">¿Cómo estás?</p>
+        <button class="btn btn-primary" id="btn-start">Iniciar la experiencia</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECCIÓN 1B — Chat bubble sequence              -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="screen-chat" class="screen section-light">
+    <div class="bg-image" style="background-image:url('assets/escuela.png')"></div>
+    <div class="frosted-overlay"></div>
+    <div class="center-content">
+      <div class="chat-wrapper">
+        <div class="avatar-row">
+          <div class="avatar">👤</div>
+          <span class="avatar-name">Tú</span>
+        </div>
+        <div class="card chat-bubble float-card" id="chat-card">
+          <p id="chat-text">Estoy bajo mucho estrés...</p>
+        </div>
+        <div class="arrow-btn-wrap">
+          <button class="btn-arrow" id="btn-chat-next" aria-label="Siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECCIÓN 2 — Video POV con distorsión           -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="screen-video" class="screen section-dark">
+    <div class="video-container">
+      <video id="pov-video" src="assets/videopov.MOV" playsinline muted></video>
+      <canvas id="distort-canvas"></canvas>
+    </div>
+    <div id="click-hint" class="blink-text">SIGUE HACIENDO CLICK</div>
+    <div id="stress-text" class="stress-word"></div>
+    <div class="video-overlay" id="video-overlay"></div>
+    <audio id="ambient-audio" src="assets/ambient.mp3" loop></audio>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECCIÓN 3A — Ver asignaciones                  -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="screen-black" class="screen section-void">
+    <div class="center-content">
+      <p class="void-label">Ver mis asignaciones</p>
+      <a class="btn btn-void" id="btn-go-assignments">Ir</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECCIÓN 3B — Dual windows                      -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="screen-tasks" class="screen section-light">
+    <div class="bg-image" style="background-image:url('assets/escuela.png')"></div>
+    <div class="frosted-overlay light-overlay"></div>
+    <div class="dual-windows">
+
+      <!-- Window 1: Task Manager -->
+      <div class="os-window float-card" id="window-tasks">
+        <div class="os-titlebar">
+          <span class="traffic-lights"><span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span></span>
+          <span class="window-title">Asignaciones</span>
+        </div>
+        <div class="os-body">
+          <div class="task-header">
+            <span class="task-icon">📋</span>
+            <span>Mis Tareas</span>
+          </div>
+          <ul id="task-list" class="task-list"></ul>
+          <p class="task-empty" id="task-empty">No hay tareas pendientes ✓</p>
+        </div>
+        <!-- Notification popup -->
+        <div class="notif-popup" id="notif-popup" style="display:none;">
+          <div class="notif-icon">🔔</div>
+          <p class="notif-msg">Nueva asignación</p>
+          <button class="btn btn-primary btn-sm" id="btn-notif-ok">OK</button>
+        </div>
+      </div>
+
+      <!-- Window 2: Photo Booth -->
+      <div class="os-window float-card" id="window-camera">
+        <div class="os-titlebar">
+          <span class="traffic-lights"><span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span></span>
+          <span class="window-title">Photo Booth</span>
+        </div>
+        <div class="os-body camera-body">
+          <div class="camera-frame" id="camera-frame">
+            <video id="cam-video" autoplay playsinline muted></video>
+            <canvas id="cam-canvas"></canvas>
+            <div class="cam-hud">
+              <div class="cam-dot"></div>
+              <span>LIVE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- End-of-tasks chat bubble -->
+    <div id="exit-bubble-wrap" class="exit-bubble-wrap" style="display:none;">
+      <div class="card chat-bubble dark-bubble float-card">
+        <p>¿Quieres salir?</p>
+        <div class="bubble-actions">
+          <button class="btn btn-danger" id="btn-yes-exit">Sí, por favor</button>
+          <button class="btn btn-ghost" id="btn-no-exit">No, gracias</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- SECCIÓN 4 — Anxiety cards (SI → despersonalización) -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <section id="screen-anxiety" class="screen section-void">
+    <div class="center-content">
+      <div class="card anxiety-card float-card" id="anxiety-card">
+        <!-- contenido dinámico -->
+      </div>
+      <button class="btn-arrow arrow-dark" id="btn-anxiety-next" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
